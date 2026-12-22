@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" fill="none">
+  <defs>
+    <linearGradient id="ku-cape" x1="180" y1="100" x2="180" y2="415" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#343C4A"/>
+      <stop offset="55%" stop-color="#20252E"/>
+      <stop offset="100%" stop-color="#13161C"/>
+    </linearGradient>
+    <linearGradient id="ku-trim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#76E4D6"/>
+      <stop offset="100%" stop-color="#2D9B93"/>
+    </linearGradient>
+    <linearGradient id="ku-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5D376"/>
+      <stop offset="55%" stop-color="#D4A338"/>
+      <stop offset="100%" stop-color="#7C5613"/>
+    </linearGradient>
+    <linearGradient id="ku-hair" x1="180" y1="45" x2="180" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCE4EE"/>
+      <stop offset="100%" stop-color="#8A96A6"/>
+    </linearGradient>
+    <linearGradient id="ku-steel" x1="150" y1="88" x2="210" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9CA6B4"/>
+      <stop offset="50%" stop-color="#E7ECF2"/>
+      <stop offset="100%" stop-color="#6B7584"/>
+    </linearGradient>
+    <radialGradient id="ku-orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141820"/>
+      <stop offset="65%" stop-color="#3A475C"/>
+      <stop offset="100%" stop-color="#76E4D6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Flowing Hooded Cape -->
+  <path d="M126 150 L68 352 L118 394 L178 364 L244 398 L294 348 L234 150 Z" fill="url(#ku-cape)" stroke="#12141A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M74 346 L118 386 L128 372 L86 336 Z" fill="url(#ku-trim)" opacity="0.7"/>
+  <path d="M286 342 L242 388 L232 374 L274 332 Z" fill="url(#ku-trim)" opacity="0.7"/>
+  <!-- Chain Arc Behind -->
+  <path d="M78 260 C38 300 42 390 100 412" stroke="#9AA5B4" stroke-width="6" stroke-dasharray="10 7" stroke-linecap="round"/>
+  <!-- Legs -->
+  <path d="M148 318 L122 436 L154 440 L178 336 Z" fill="#23272E" stroke="#12141A" stroke-width="4"/>
+  <path d="M190 326 L208 438 L242 432 L212 318 Z" fill="#181B22" stroke="#12141A" stroke-width="4"/>
+  <!-- Armored Greaves -->
+  <path d="M118 430 L154 434 L144 504 L104 510 L96 498 L112 478 Z" fill="#2D333E" stroke="#12141A" stroke-width="4"/>
+  <path d="M118 438 L152 442 L148 456 L114 452 Z" fill="url(#ku-gold)" stroke="#12141A" stroke-width="2.5"/>
+  <path d="M208 432 L244 426 L252 486 L268 504 L260 514 L218 508 Z" fill="#252B34" stroke="#12141A" stroke-width="4"/>
+  <path d="M210 439 L242 434 L244 448 L212 453 Z" fill="url(#ku-gold)" stroke="#12141A" stroke-width="2.5"/>
+  <!-- Tactical Chestplate -->
+  <path d="M138 168 L222 168 L226 300 L214 334 L146 334 L134 300 Z" fill="#23272E" stroke="#12141A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M148 180 L212 180 L206 254 L180 272 L154 254 Z" fill="#323946" stroke="#12141A" stroke-width="3"/>
+  <path d="M142 276 L218 276 L214 302 L146 302 Z" fill="url(#ku-gold)" stroke="#12141A" stroke-width="3"/>
+  <circle cx="180" cy="289" r="9" fill="#1A1E24" stroke="#12141A" stroke-width="2.5"/>
+  <circle cx="180" cy="289" r="4" fill="#76E4D6"/>
+  <!-- Shoulder Pauldrons -->
+  <path d="M114 176 L154 166 L156 206 L112 216 Z" fill="#343B48" stroke="#12141A" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M114 176 L154 166 L154 180 L114 190 Z" fill="url(#ku-gold)" stroke="#12141A" stroke-width="2.5"/>
+  <path d="M246 176 L206 166 L204 206 L248 216 Z" fill="#343B48" stroke="#12141A" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M246 176 L206 166 L206 180 L246 190 Z" fill="url(#ku-gold)" stroke="#12141A" stroke-width="2.5"/>
+  <!-- Arms -->
+  <path d="M122 198 L90 250 L110 264 L138 220 Z" fill="#23272E" stroke="#12141A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M238 198 L266 248 L244 264 L222 220 Z" fill="#23272E" stroke="#12141A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Kusarigama Sickle in Right Hand -->
+  <line x1="94" y1="252" x2="64" y2="300" stroke="#4D3A2A" stroke-width="8" stroke-linecap="round"/>
+  <line x1="94" y1="252" x2="64" y2="300" stroke="#12141A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M84 262 C44 226 30 182 56 154 C48 192 66 226 98 250 Z" fill="#C7D1DE" stroke="#12141A" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M56 154 C46 180 54 208 76 232" stroke="#76E4D6" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <!-- Gravity Vortex Orb above Left Hand -->
+  <circle cx="272" cy="222" r="42" fill="url(#ku-orb)"/>
+  <circle cx="272" cy="222" r="15" fill="#12161E" stroke="#76E4D6" stroke-width="2.5"/>
+  <ellipse cx="272" cy="222" rx="30" ry="9" transform="rotate(-22 272 222)" stroke="#76E4D6" stroke-width="2.2" opacity="0.85"/>
+  <!-- High Collar Mask & Head -->
+  <path d="M138 156 L180 186 L222 156 L226 178 L180 208 L134 178 Z" fill="#1F242C" stroke="#12141A" stroke-width="3.5"/>
+  <!-- Hood Frame -->
+  <path d="M128 112 C126 58 152 38 180 36 C208 38 234 58 232 112 L222 156 L138 156 Z" fill="url(#ku-cape)" stroke="#12141A" stroke-width="4"/>
+  <!-- Face -->
+  <path d="M148 104 C148 80 212 80 212 104 L212 138 C206 152 192 158 180 158 C168 158 154 152 148 138 Z" fill="#EAC3A6" stroke="#12141A" stroke-width="3"/>
+  <!-- Tactical Face Mask -->
+  <path d="M146 130 Q180 120 214 130 L210 156 Q180 168 150 156 Z" fill="#23272E" stroke="#12141A" stroke-width="3"/>
+  <path d="M158 144 Q180 138 202 144" stroke="#76E4D6" stroke-width="2" opacity="0.7"/>
+  <!-- Piercing Eyes -->
+  <path d="M156 118 Q166 113 175 119 Q166 125 156 118 Z" fill="#FFF" stroke="#12141A" stroke-width="2"/>
+  <circle cx="166" cy="119" r="3.8" fill="#46C9BD"/>
+  <circle cx="166" cy="119" r="1.8" fill="#12141A"/>
+  <path d="M185 119 Q194 113 204 118 Q194 125 185 119 Z" fill="#FFF" stroke="#12141A" stroke-width="2"/>
+  <circle cx="194" cy="119" r="3.8" fill="#46C9BD"/>
+  <circle cx="194" cy="119" r="1.8" fill="#12141A"/>
+  <!-- Messy Silver Hair -->
+  <path d="M144 96 L154 66 L168 88 L182 58 L194 86 L208 68 L216 96 Z" fill="url(#ku-hair)" stroke="#12141A" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Headband with Geometric Hollow Diamond-in-Circle -->
+  <path d="M144 94 Q180 86 216 94 L216 110 Q180 102 144 110 Z" fill="#181C24" stroke="#12141A" stroke-width="3"/>
+  <rect x="157" y="88" width="46" height="20" rx="3" fill="url(#ku-steel)" stroke="#12141A" stroke-width="2.5"/>
+  <circle cx="180" cy="98" r="7" stroke="#181A20" stroke-width="2.2"/>
+  <polygon points="180,93 185,98 180,103 175,98" fill="#181A20"/>
+</svg>

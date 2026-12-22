@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <defs>
+    <linearGradient id="en-se-armor" x1="150" y1="60" x2="150" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A4240"/>
+      <stop offset="55%" stop-color="#282326"/>
+      <stop offset="100%" stop-color="#171518"/>
+    </linearGradient>
+    <radialGradient id="en-se-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="45%" stop-color="#E85D04"/>
+      <stop offset="100%" stop-color="#E85D04" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Heavy Shoulders -->
+  <path d="M52 146 L112 96 L188 96 L248 146 L262 232 L222 252 L208 202 L92 202 L78 252 L38 232 Z" fill="url(#en-se-armor)" stroke="#0E0D10" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Legs -->
+  <path d="M96 270 L138 270 L132 374 L84 378 Z" fill="#232024" stroke="#0E0D10" stroke-width="4.5"/>
+  <path d="M162 270 L204 270 L216 378 L168 374 Z" fill="#1C191D" stroke="#0E0D10" stroke-width="4.5"/>
+  <!-- Torso Core -->
+  <path d="M92 140 L208 140 L202 278 L98 278 Z" fill="#2E292C" stroke="#0E0D10" stroke-width="4.5"/>
+  <circle cx="150" cy="198" r="46" fill="url(#en-se-core)" opacity="0.8"/>
+  <polygon points="150,170 174,198 150,226 126,198" fill="#E85D04" stroke="#FFF0A8" stroke-width="3"/>
+  <!-- Horned Mask Head -->
+  <path d="M114 96 L132 48 L142 86 L158 86 L168 48 L186 96 L178 138 L150 150 L122 138 Z" fill="#252124" stroke="#0E0D10" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M126 114 L144 120 L126 124 Z" fill="#FF8C2A"/>
+  <path d="M174 114 L156 120 L174 124 Z" fill="#FF8C2A"/>
+  <!-- Gauntlet Mace -->
+  <circle cx="52" cy="264" r="30" fill="#3B3538" stroke="#0E0D10" stroke-width="4"/>
+  <circle cx="52" cy="264" r="10" fill="#E85D04"/>
+</svg>

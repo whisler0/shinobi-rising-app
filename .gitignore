@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node / Build (for Phase 2 APK packaging)
+node_modules/
+dist/
+android/
+ios/
+*.log
