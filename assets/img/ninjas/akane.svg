@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" fill="none">
+  <defs>
+    <linearGradient id="ak-hair" x1="180" y1="35" x2="180" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E85D04"/>
+      <stop offset="48%" stop-color="#B82914"/>
+      <stop offset="100%" stop-color="#5E110E"/>
+    </linearGradient>
+    <linearGradient id="ak-coat" x1="180" y1="150" x2="180" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9A1F1A"/>
+      <stop offset="55%" stop-color="#4A1112"/>
+      <stop offset="100%" stop-color="#211A1E"/>
+    </linearGradient>
+    <linearGradient id="ak-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5D376"/>
+      <stop offset="50%" stop-color="#D4A338"/>
+      <stop offset="100%" stop-color="#8A6115"/>
+    </linearGradient>
+    <linearGradient id="ak-skin" x1="180" y1="90" x2="180" y2="165" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE0C8"/>
+      <stop offset="100%" stop-color="#E5B08B"/>
+    </linearGradient>
+    <linearGradient id="ak-steel" x1="150" y1="88" x2="210" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#AEB6C2"/>
+      <stop offset="45%" stop-color="#EDF1F7"/>
+      <stop offset="100%" stop-color="#768090"/>
+    </linearGradient>
+    <radialGradient id="ak-scroll-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="55%" stop-color="#E85D04"/>
+      <stop offset="100%" stop-color="#E85D04" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Flowing Hair Back -->
+  <path d="M132 105 C102 150 96 225 112 292 L134 268 L138 300 L166 265 L188 282 L226 296 L232 260 L254 278 C264 218 258 148 228 102 Z" fill="url(#ak-hair)" stroke="#181A20" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Hair Highlight -->
+  <path d="M126 155 C118 190 116 228 124 262" stroke="#FF9B42" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <!-- Back Haori Flow -->
+  <path d="M122 178 L80 340 L118 356 L146 318 L216 324 L244 360 L282 342 L236 178 Z" fill="url(#ak-coat)" stroke="#181A20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M84 334 L120 349 L126 336 L88 320 Z" fill="url(#ak-gold)" stroke="#181A20" stroke-width="2.5"/>
+  <path d="M278 335 L242 352 L236 338 L274 321 Z" fill="url(#ak-gold)" stroke="#181A20" stroke-width="2.5"/>
+  <!-- Flame Emblem on Coat -->
+  <path d="M106 270 L118 294 L108 292 L116 316 L96 294 L106 292 Z" fill="#E85D04" opacity="0.85"/>
+  <!-- Legs & Tactical Boots -->
+  <path d="M148 310 L118 430 L150 436 L176 330 Z" fill="#23272E" stroke="#181A20" stroke-width="4"/>
+  <path d="M192 320 L212 436 L246 428 L214 310 Z" fill="#1B1E24" stroke="#181A20" stroke-width="4"/>
+  <!-- Knee guards & Boots -->
+  <path d="M116 422 L148 428 L138 504 L104 510 L96 496 L112 478 Z" fill="#2F3540" stroke="#181A20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M115 432 L145 436 L142 454 L112 450 Z" fill="url(#ak-gold)" stroke="#181A20" stroke-width="2.5"/>
+  <path d="M214 428 L248 422 L254 484 L270 502 L262 514 L222 508 Z" fill="#2B303A" stroke="#181A20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M216 436 L246 431 L248 449 L218 454 Z" fill="url(#ak-gold)" stroke="#181A20" stroke-width="2.5"/>
+  <!-- Torso Tactical Armor -->
+  <path d="M144 176 L216 176 L224 276 L212 328 L148 328 L136 274 Z" fill="#23272E" stroke="#181A20" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Haori Lapels -->
+  <path d="M144 176 L168 176 L154 318 L128 310 Z" fill="url(#ak-coat)" stroke="#181A20" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M216 176 L192 176 L206 318 L232 310 Z" fill="url(#ak-coat)" stroke="#181A20" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M146 276 L214 276 L212 298 L148 298 Z" fill="url(#ak-gold)" stroke="#181A20" stroke-width="3"/>
+  <rect x="171" y="278" width="18" height="18" rx="3" fill="#23272E" stroke="#181A20" stroke-width="2.5"/>
+  <polygon points="180,281 186,287 180,293 174,287" fill="#E85D04"/>
+  <!-- Sash Ribbon -->
+  <path d="M168 298 L156 368 L170 374 L178 304 Z" fill="#E85D04" stroke="#181A20" stroke-width="3"/>
+  <path d="M192 298 L206 362 L192 368 L184 304 Z" fill="#B82914" stroke="#181A20" stroke-width="3"/>
+  <!-- Left Shoulder & Arm holding floating talisman scroll -->
+  <path d="M144 180 L108 216 L96 266 L118 272 L132 230 L150 212 Z" fill="#2A2F38" stroke="#181A20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M126 176 C138 170 150 176 152 192 L124 206 C116 196 118 182 126 176 Z" fill="url(#ak-gold)" stroke="#181A20" stroke-width="3"/>
+  <circle cx="105" cy="272" r="10" fill="url(#ak-skin)" stroke="#181A20" stroke-width="3"/>
+  <!-- Glowing Energy Orb + Talisman Scroll -->
+  <circle cx="80" cy="222" r="46" fill="url(#ak-scroll-glow)" opacity="0.72"/>
+  <rect x="64" y="198" width="24" height="54" rx="4" transform="rotate(-14 76 225)" fill="#F9EBC4" stroke="#181A20" stroke-width="3"/>
+  <path d="M72 208 L79 236 M69 220 L83 216 M71 229 L82 226" stroke="#E85D04" stroke-width="3" stroke-linecap="round"/>
+  <rect x="52" y="218" width="20" height="44" rx="3" transform="rotate(16 62 240)" fill="#FFF4D6" stroke="#181A20" stroke-width="2.5"/>
+  <!-- Right Arm Raised -->
+  <path d="M216 180 L254 204 L270 166 L290 174 L268 232 L212 208 Z" fill="#23272E" stroke="#181A20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M234 176 C222 170 210 176 208 192 L236 206 C244 196 242 182 234 176 Z" fill="url(#ak-gold)" stroke="#181A20" stroke-width="3"/>
+  <path d="M262 176 L284 184 L276 204 L254 196 Z" fill="#B82914" stroke="#181A20" stroke-width="2.5"/>
+  <circle cx="282" cy="166" r="10" fill="url(#ak-skin)" stroke="#181A20" stroke-width="3"/>
+  <!-- Floating Ember Talismans -->
+  <polygon points="282,126 292,140 282,154 272,140" fill="#E85D04" stroke="#FFF0A8" stroke-width="2"/>
+  <circle cx="282" cy="140" r="3" fill="#FFF7D4"/>
+  <!-- Neck & Collar -->
+  <rect x="168" y="148" width="24" height="30" fill="url(#ak-skin)" stroke="#181A20" stroke-width="3.5"/>
+  <path d="M150 164 L180 184 L210 164 L204 180 L180 198 L156 180 Z" fill="#E85D04" stroke="#181A20" stroke-width="3"/>
+  <!-- Head & Face -->
+  <path d="M148 106 C148 80 212 80 212 106 C212 136 196 156 180 160 C164 156 148 136 148 106 Z" fill="url(#ak-skin)" stroke="#181A20" stroke-width="3.5"/>
+  <!-- Eyes (sharp anime amber) -->
+  <path d="M157 123 Q167 117 175 123 Q167 130 157 123 Z" fill="#FFF" stroke="#181A20" stroke-width="2"/>
+  <circle cx="167" cy="123" r="4.5" fill="#E85D04"/>
+  <circle cx="167" cy="123" r="2.1" fill="#181A20"/>
+  <circle cx="165" cy="121" r="1.4" fill="#FFF"/>
+  <path d="M185 123 Q193 117 203 123 Q193 130 185 123 Z" fill="#FFF" stroke="#181A20" stroke-width="2"/>
+  <circle cx="193" cy="123" r="4.5" fill="#E85D04"/>
+  <circle cx="193" cy="123" r="2.1" fill="#181A20"/>
+  <circle cx="191" cy="121" r="1.4" fill="#FFF"/>
+  <!-- Eyebrows, nose, confident smile -->
+  <path d="M155 115 L174 118 M186 118 L205 115" stroke="#5E110E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 128 L178 137" stroke="#BA8463" stroke-width="2" stroke-linecap="round"/>
+  <path d="M172 145 Q180 150 189 144" stroke="#8C4A3A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Forehead Metal Band -->
+  <path d="M145 96 Q180 86 215 96 L216 112 Q180 102 144 112 Z" fill="#23272E" stroke="#181A20" stroke-width="3"/>
+  <rect x="157" y="90" width="46" height="20" rx="3" fill="url(#ak-steel)" stroke="#181A20" stroke-width="2.5"/>
+  <!-- Original Geometric Sun-Star Emblem -->
+  <polygon points="180,93 183,98 189,100 183,102 180,107 177,102 171,100 177,98" fill="#181A20"/>
+  <circle cx="180" cy="100" r="1.5" fill="#E85D04"/>
+  <!-- Hair Bangs & Gold Hairpin -->
+  <path d="M138 104 C138 66 158 50 180 48 C204 50 224 68 224 106 L212 102 L205 84 L196 98 L184 78 L172 98 L160 80 L150 104 Z" fill="url(#ak-hair)" stroke="#181A20" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M142 110 L132 150 L152 126 Z" fill="url(#ak-hair)" stroke="#181A20" stroke-width="3"/>
+  <path d="M218 110 L228 150 L208 126 Z" fill="url(#ak-hair)" stroke="#181A20" stroke-width="3"/>
+  <!-- Gold Hairpin Ornament -->
+  <line x1="202" y1="62" x2="236" y2="82" stroke="url(#ak-gold)" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="200,56 208,63 200,70 192,63" fill="url(#ak-gold)" stroke="#181A20" stroke-width="2"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" fill="none">
+  <defs>
+    <linearGradient id="bs-cape" x1="180" y1="70" x2="180" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B1418"/>
+      <stop offset="60%" stop-color="#2A1219"/>
+      <stop offset="100%" stop-color="#130E14"/>
+    </linearGradient>
+    <linearGradient id="bs-armor" x1="180" y1="100" x2="180" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E363E"/>
+      <stop offset="50%" stop-color="#221E24"/>
+      <stop offset="100%" stop-color="#121015"/>
+    </linearGradient>
+    <linearGradient id="bs-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE484"/>
+      <stop offset="50%" stop-color="#D4A338"/>
+      <stop offset="100%" stop-color="#8A5710"/>
+    </linearGradient>
+    <radialGradient id="bs-aura" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#E85D04" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#9A1F1A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#130E14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Dramatic Boss Aura -->
+  <ellipse cx="180" cy="220" rx="165" ry="190" fill="url(#bs-aura)"/>
+  <!-- Massive Crimson Cape -->
+  <path d="M98 130 L34 388 L112 426 L180 392 L252 428 L330 384 L264 130 Z" fill="url(#bs-cape)" stroke="#0D0A0E" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Giant Flaming Greatsword -->
+  <path d="M126 244 L22 92 L46 72 L152 222 Z" fill="#C4CBD6" stroke="#0D0A0E" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M36 86 L138 228" stroke="#E85D04" stroke-width="5" stroke-linecap="round"/>
+  <!-- Armored Legs -->
+  <path d="M126 300 L166 300 L156 436 L104 442 Z" fill="url(#bs-armor)" stroke="#0D0A0E" stroke-width="5"/>
+  <path d="M196 300 L236 300 L256 442 L204 436 Z" fill="#18151B" stroke="#0D0A0E" stroke-width="5"/>
+  <!-- Chest & Shoulders -->
+  <path d="M108 148 L252 148 L244 318 L116 318 Z" fill="url(#bs-armor)" stroke="#0D0A0E" stroke-width="5"/>
+  <path d="M120 156 L240 156 L228 240 L180 264 L132 240 Z" fill="#2F2932" stroke="url(#bs-gold)" stroke-width="3.5"/>
+  <polygon points="180,174 202,202 180,230 158,202" fill="#E85D04" stroke="#FFE484" stroke-width="3"/>
+  <!-- Tiered Samurai Pauldrons -->
+  <path d="M56 164 L120 132 L126 218 L66 238 Z" fill="#2A242D" stroke="url(#bs-gold)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M304 164 L240 132 L234 218 L294 238 Z" fill="#2A242D" stroke="url(#bs-gold)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Kabuto Helmet with Crescent Horns -->
+  <path d="M132 100 C132 62 228 62 228 100 L236 144 L180 164 L124 144 Z" fill="#221E24" stroke="#0D0A0E" stroke-width="5"/>
+  <!-- Massive Gold Horns -->
+  <path d="M180 86 C158 58 134 38 92 22 C112 58 136 84 168 98 Z" fill="url(#bs-gold)" stroke="#0D0A0E" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M180 86 C202 58 226 38 268 22 C248 58 224 84 192 98 Z" fill="url(#bs-gold)" stroke="#0D0A0E" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="180,68 190,88 180,104 170,88" fill="#E85D04" stroke="#FFE484" stroke-width="2.5"/>
+  <!-- Glowing Crimson Visor Eyes -->
+  <path d="M142 120 L172 126 L142 132 Z" fill="#FF6B2B"/>
+  <path d="M218 120 L188 126 L218 132 Z" fill="#FF6B2B"/>
+</svg>

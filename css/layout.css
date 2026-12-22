@@ -1,0 +1,231 @@
+/* =====================================================================
+   SHINOBI RISING — 16:9 ADAPTABLE LAYOUT SYSTEM
+   - Landscape mobile: 100vw x 100dvh fullscreen + safe-area-inset
+   - Portrait mobile / PC: fixed 16:9 centered, dark #16191E/#23272E bars
+   ===================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #23272E 0%, #16191E 75%);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--ui-gold-bright);
+  outline-offset: 2px;
+}
+
+/* Outer Shell */
+.viewport-shell {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(232, 93, 4, 0.08), transparent 55%),
+    radial-gradient(ellipse at 50% 85%, rgba(212, 163, 56, 0.08), transparent 55%),
+    linear-gradient(180deg, #16191E 0%, #23272E 50%, #16191E 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fixed 16:9 Game Stage (Default: Portrait / PC letterbox) */
+.game-stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  max-height: 100dvh;
+  background: var(--bg-slate);
+  overflow: hidden;
+  container-type: inline-size;
+  container-name: stage;
+  box-shadow:
+    0 0 0 1px rgba(212, 163, 56, 0.35),
+    0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+/* Portrait captions shown ONLY in portrait orientation */
+.portrait-caption {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  color: var(--ui-gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.portrait-caption--bottom {
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  text-transform: none;
+}
+
+.brand-pip {
+  width: 6px;
+  height: 6px;
+  background: var(--fire-orange);
+  transform: rotate(45deg);
+  display: inline-block;
+  box-shadow: 0 0 8px var(--fire-orange);
+}
+
+@media (orientation: portrait) {
+  .portrait-caption {
+    display: flex;
+  }
+  .game-stage {
+    width: 100vw;
+    aspect-ratio: 16 / 9;
+    box-shadow:
+      0 -1px 0 rgba(212, 163, 56, 0.45),
+      0 1px 0 rgba(212, 163, 56, 0.45),
+      0 14px 42px rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* Landscape mobile/short viewports: fill 100vw x 100dvh with safe-area-insets */
+@media (orientation: landscape) and (max-height: 620px),
+       (orientation: landscape) and (pointer: coarse) {
+  .viewport-shell {
+    padding: 0;
+  }
+  .game-stage {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    aspect-ratio: auto;
+    box-shadow: none;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .portrait-caption {
+    display: none !important;
+  }
+}
+
+/* Discreet Fullscreen / Rotate button */
+.fullscreen-btn {
+  position: absolute;
+  top: 0.7cqw;
+  right: 0.85cqw;
+  z-index: var(--z-fs);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38cqw;
+  padding: 0.32cqw 0.7cqw;
+  border-radius: 0.35cqw;
+  background: rgba(18, 21, 27, 0.72);
+  border: 1px solid rgba(212, 163, 56, 0.48);
+  color: var(--ui-gold-bright);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(8px, 0.9cqw, 12px);
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(4px);
+  transition: transform 0.16s var(--ease-snappy), background 0.16s, border-color 0.16s;
+}
+
+.fullscreen-btn:hover {
+  background: rgba(232, 93, 4, 0.85);
+  border-color: var(--ui-gold-bright);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.fullscreen-btn:active {
+  transform: scale(0.95);
+}
+
+.fullscreen-btn__icon {
+  display: inline-flex;
+  width: clamp(10px, 1.1cqw, 14px);
+  height: clamp(10px, 1.1cqw, 14px);
+}
+
+.fullscreen-btn__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqw;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.55cqw 1.4cqw;
+  border-radius: 0.4cqw;
+  background: linear-gradient(90deg, rgba(22, 25, 30, 0.92), rgba(40, 32, 22, 0.95), rgba(22, 25, 30, 0.92));
+  border: 1px solid var(--ui-gold);
+  color: var(--ui-gold-bright);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(10px, 1.25cqw, 16px);
+  letter-spacing: 0.04em;
+  box-shadow: 0 0.5cqw 1.4cqw rgba(0, 0, 0, 0.6), 0 0 1cqw rgba(232, 93, 4, 0.35);
+  animation: toastInOut 2.3s var(--ease-snappy) forwards;
+  white-space: nowrap;
+}
+
+.toast--fire {
+  border-color: var(--fire-orange-bright);
+  color: #FFE8CC;
+}
+
+@keyframes toastInOut {
+  0% { opacity: 0; transform: translateY(-0.8cqw) scale(0.94); }
+  12% { opacity: 1; transform: translateY(0) scale(1); }
+  82% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-0.6cqw) scale(0.96); }
+}
+
+[hidden] {
+  display: none !important;
+}

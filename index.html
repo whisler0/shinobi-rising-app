@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Shinobi Rising — Prototipo web interactivo de RPG móvil estilo anime ninja 2D en disposición horizontal 16:9 adaptable." />
+  <meta name="theme-color" content="#16191E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Shinobi Rising — RPG Ninja 2D</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/avatar.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/lobby.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+  <link rel="stylesheet" href="css/battle.css" />
+  <link rel="preload" as="image" href="assets/img/battle-bg.jpg" />
+  <link rel="preload" as="image" href="assets/img/enemies/ronin.svg" />
+  <link rel="preload" as="image" href="assets/img/enemies/sentinel.svg" />
+  <link rel="preload" as="image" href="assets/img/enemies/boss-shogun.svg" />
+</head>
+<body>
+  <!-- Outer dark viewport wrapper (handles portrait letterbox + landscape fullscreen) -->
+  <div id="viewport-shell" class="viewport-shell">
+    <!-- Subtle helper hint shown only in portrait mode -->
+    <div class="portrait-caption portrait-caption--top" aria-hidden="true">
+      <span class="brand-pip"></span>
+      <span>SHINOBI RISING</span>
+      <span class="brand-pip"></span>
+    </div>
+
+    <!-- Fixed 16:9 proportional game stage with container query scaling -->
+    <main id="game-stage" class="game-stage" role="application" aria-label="Shinobi Rising Game Stage">
+      <!-- Discreet Fullscreen / Rotate control in top corner -->
+      <button id="btn-fullscreen-rotate" class="fullscreen-btn" type="button" title="Pantalla completa / Girar a horizontal" aria-label="Pantalla completa y girar a horizontal">
+        <span class="fullscreen-btn__icon" id="fs-icon"></span>
+        <span class="fullscreen-btn__label">Pantalla completa / Girar</span>
+      </button>
+
+      <!-- =================== LOBBY VIEW =================== -->
+      <section id="lobby-view" class="lobby-view" aria-label="Lobby principal">
+        <!-- Atmospheric background & particles -->
+        <div class="lobby-bg" aria-hidden="true"></div>
+        <div class="lobby-vignette" aria-hidden="true"></div>
+        <canvas id="lobby-particles" class="particles-canvas" aria-hidden="true"></canvas>
+
+        <!-- 1. Top Status HUD -->
+        <header class="top-hud">
+          <div class="hud-profile" id="hud-profile" role="button" tabindex="0" title="Perfil del jugador">
+            <div class="hud-avatar-frame">
+              <img src="assets/img/avatar.jpg" alt="Avatar de Shinobi Rising" class="hud-avatar-img" />
+              <span class="hud-lv-badge" id="player-level">Lv.18</span>
+            </div>
+            <div class="hud-profile-info">
+              <div class="hud-name-row">
+                <h1 class="hud-player-name" id="player-name">Kaito_SR</h1>
+                <span class="hud-rank-pill">RANGO A</span>
+              </div>
+              <div class="hud-power-row">
+                <span class="hud-power-label">PODER</span>
+                <span class="hud-power-value" id="squad-power">0</span>
+              </div>
+              <div class="hud-xp-bar" title="Experiencia del jugador">
+                <div class="hud-xp-fill" id="player-xp-fill" style="width: 35%;"></div>
+                <span class="hud-xp-text" id="player-xp-text">350 / 1000 XP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div class="hud-resources">
+            <div class="resource-chip" title="Energía / Stamina">
+              <span class="resource-chip__icon resource-chip__icon--stamina" data-icon="stamina"></span>
+              <span class="resource-chip__val" id="res-stamina">120/150</span>
+              <button class="resource-chip__add" type="button" data-action="refill-stamina" aria-label="Recuperar energía">+</button>
+            </div>
+            <div class="resource-chip" title="Oro">
+              <span class="resource-chip__icon resource-chip__icon--gold" data-icon="gold"></span>
+              <span class="resource-chip__val" id="res-gold">15,000</span>
+            </div>
+            <div class="resource-chip" title="Pergaminos / Gemas">
+              <span class="resource-chip__icon resource-chip__icon--gems" data-icon="gems"></span>
+              <span class="resource-chip__val" id="res-gems">1,250</span>
+            </div>
+            <div class="resource-chip" title="Pergaminos de Invocación">
+              <span class="resource-chip__icon resource-chip__icon--scrolls" data-icon="scroll"></span>
+              <span class="resource-chip__val" id="res-scrolls">12</span>
+            </div>
+          </div>
+
+          <!-- Utility buttons -->
+          <div class="hud-utils">
+            <button class="util-btn" type="button" id="btn-mail" title="Correo" aria-label="Correo">
+              <span data-icon="mail"></span>
+              <span class="notif-dot" id="mail-dot"></span>
+            </button>
+            <button class="util-btn" type="button" id="btn-settings" title="Ajustes" aria-label="Ajustes">
+              <span data-icon="settings"></span>
+            </button>
+            <button class="util-btn" type="button" id="btn-sound" title="Sonido" aria-label="Alternar sonido">
+              <span id="sound-icon" data-icon="sound-on"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 2. Side Shortcuts -->
+        <aside class="side-rail side-rail--left" aria-label="Accesos rápidos izquierda">
+          <button class="side-btn side-btn--featured" type="button" id="btn-login7">
+            <span class="side-btn__icon" data-icon="calendar"></span>
+            <span class="side-btn__label">Login 7 días</span>
+            <span class="notif-dot notif-dot--pulse" id="login7-dot"></span>
+          </button>
+          <button class="side-btn" type="button" data-modal="eventos">
+            <span class="side-btn__icon" data-icon="flame"></span>
+            <span class="side-btn__label">Eventos</span>
+          </button>
+          <button class="side-btn" type="button" data-modal="mejora">
+            <span class="side-btn__icon" data-icon="bolt"></span>
+            <span class="side-btn__label">Mejora de Poder</span>
+          </button>
+        </aside>
+
+        <aside class="side-rail side-rail--right" aria-label="Accesos rápidos derecha">
+          <button class="side-btn" type="button" data-modal="amigos">
+            <span class="side-btn__icon" data-icon="users"></span>
+            <span class="side-btn__label">Amigos</span>
+          </button>
+          <button class="side-btn" type="button" data-modal="ranking">
+            <span class="side-btn__icon" data-icon="trophy"></span>
+            <span class="side-btn__label">Ranking</span>
+          </button>
+          <button class="side-btn" type="button" data-modal="clan">
+            <span class="side-btn__icon" data-icon="shield"></span>
+            <span class="side-btn__label">Clan</span>
+          </button>
+        </aside>
+
+        <!-- 3. Central 6-Ninja Formation Stage -->
+        <div class="lobby-stage" id="lobby-stage" aria-label="Escuadrón de 6 ninjas">
+          <!-- Populated dynamically by js/ui/lobby.js -->
+        </div>
+
+        <!-- Floating Quick Info Panel (shown when selecting a ninja on stage) -->
+        <div class="quick-info-card" id="quick-info-card" hidden>
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- 4. Bottom-left Mini System Log -->
+        <div class="system-log" aria-label="Registro del sistema">
+          <div class="system-log__head">
+            <span class="system-log__dot"></span>
+            <span>SISTEMA</span>
+          </div>
+          <div class="system-log__list" id="system-log-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- 5. Bottom Deck: 6 Squad Cards + Navigation Bar -->
+        <footer class="bottom-deck">
+          <!-- Fixed row with EXACTLY 6 compact squad cards -->
+          <div class="squad-row" id="lobby-squad-row" aria-label="Tarjetas del escuadrón">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Horizontal quick-nav bar -->
+          <nav class="bottom-nav" aria-label="Navegación principal">
+            <button class="nav-btn" type="button" data-modal="ninjas">
+              <span class="nav-btn__icon" data-icon="ninjas"></span>
+              <span class="nav-btn__label">Ninjas</span>
+            </button>
+            <button class="nav-btn" type="button" data-modal="mochila">
+              <span class="nav-btn__icon" data-icon="bag"></span>
+              <span class="nav-btn__label">Mochila</span>
+            </button>
+            <button class="nav-btn" type="button" data-modal="invocar">
+              <span class="nav-btn__icon" data-icon="summon"></span>
+              <span class="nav-btn__label">Invocar</span>
+            </button>
+            <button class="nav-btn" type="button" data-modal="tienda">
+              <span class="nav-btn__icon" data-icon="shop"></span>
+              <span class="nav-btn__label">Tienda</span>
+            </button>
+            <button class="nav-btn" type="button" data-modal="misiones">
+              <span class="nav-btn__icon" data-icon="scroll"></span>
+              <span class="nav-btn__label">Misiones</span>
+            </button>
+            <button class="nav-btn nav-btn--battle" type="button" id="btn-battle">
+              <span class="nav-btn__shine" aria-hidden="true"></span>
+              <span class="nav-btn__icon" data-icon="swords"></span>
+              <span class="nav-btn__label">BATALLA</span>
+            </button>
+            <button class="nav-btn" type="button" data-modal="dojo">
+              <span class="nav-btn__icon" data-icon="dojo"></span>
+              <span class="nav-btn__label">Dojo</span>
+            </button>
+            <button class="nav-btn" type="button" id="btn-adventure">
+              <span class="nav-btn__icon" data-icon="compass"></span>
+              <span class="nav-btn__label">Aventura</span>
+            </button>
+          </nav>
+        </footer>
+      </section>
+
+      <!-- =================== MODAL LAYER =================== -->
+      <div id="modal-layer" class="modal-layer" hidden></div>
+
+      <!-- =================== BATTLE VIEW LAYER =================== -->
+      <section id="battle-layer" class="battle-layer" hidden aria-label="Arena de combate"></section>
+
+      <!-- Toast Notification -->
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    </main>
+
+    <div class="portrait-caption portrait-caption--bottom" aria-hidden="true">
+      <span>Gira el celular en horizontal para pantalla completa</span>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
